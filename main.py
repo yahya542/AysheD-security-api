@@ -46,7 +46,15 @@ ufw_pattern = re.compile(
 def get_utc_time():
     return datetime.now(timezone.utc)
 
+from contextlib import asynccontextmanager
+
 start_time = time.time()
+
+
+def _parse_cors_origins(value: str) -> list[str]:
+    origins = [o.strip() for o in value.split(",") if o.strip()]
+    return origins or ["http://localhost:8081"]
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -54,6 +62,7 @@ async def lifespan(app: FastAPI):
     async with AsyncSessionLocal() as db:
         await seed_default_permissions(db)
     calibrate_bcrypt_time()
+    await compute_chart_data()
     yield
 
 app = FastAPI(
@@ -73,7 +82,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_parse_cors_origins(settings.cors_origins),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -147,9 +156,11 @@ async def add_user(payload: AddUserRequest, db: AsyncSession = Depends(get_db),
 
 
 def calculate_delay(failure_count: int) -> int:
-    if failure_count <= 0:
+    """Progressive delay after THRESHOLD_FAILURES is reached."""
+    if failure_count < settings.THRESHOLD_FAILURES:
         return 0
-    delay = settings.BASE_DELAY_SECONDS * (2 ** (failure_count - 1))
+    exponent = failure_count - settings.THRESHOLD_FAILURES
+    delay = settings.BASE_DELAY_SECONDS * (2 ** exponent)
     return min(delay, settings.MAX_DELAY_SECONDS)
 
 
@@ -165,7 +176,7 @@ async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db), reque
     result = await db.execute(select(User).where(User.email == payload.email))
     user = result.scalar_one_or_none()
 
-    # 2. Cek FULL LOCK (account_locks)
+    # 1. Cek FULL LOCK (account_locks)
     active_lock = await get_active_account_lock(db, str(user.id) if user else None)
     if active_lock:
         login_log = LoginLog(
@@ -193,7 +204,8 @@ async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db), reque
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    # 3. Cek DELAY PROGRESIF (rate_limited)
+    # 2. Progressive delay applies only after THRESHOLD_FAILURES bad-password failures.
+    #    rate_limited responses do NOT record a new failure; only actual bad_password attempts do.
     if user:
         failure_count = await count_recent_failures(db, str(user.id), settings.THRESHOLD_WINDOW_MINUTES)
         required_delay = calculate_delay(failure_count)
@@ -229,7 +241,7 @@ async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db), reque
                         headers={"WWW-Authenticate": "Bearer"},
                     )
 
-    # 4. Verifikasi password (timing-safe jika user tidak ada)
+    # 3. Verifikasi password (timing-safe jika user tidak ada)
     stored_hash = user.password_hash if user else DUMMY_HASH
     password_valid = await verify_password_async(payload.password, stored_hash)
 
@@ -260,7 +272,8 @@ async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db), reque
             await db.rollback()
             print(f"[SYSTEM-WARN] Failed to write failed login_log to DB: {e}", file=sys.stderr)
 
-        if user:
+        # Record lockout counter for actual bad password attempts (not unknown_user/suspended).
+        if user and failure_reason == LoginFailureReason.bad_password:
             try:
                 await record_failed_attempt(db, str(user.id))
             except Exception as e:
@@ -311,7 +324,7 @@ async def get_me(current_user: User = Depends(get_current_user)):
 @auth_router.get("/users", response_model=list[UserResponse])
 async def get_users(
     db: AsyncSession = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_admin)
 ):
     result = await db.execute(select(User))
     users = result.scalars().all()
@@ -319,6 +332,8 @@ async def get_users(
 
 @auth_router.post("/logout", response_model=LogoutResponse)
 async def logout(current_user: User = Depends(get_current_user)):
+    # NOTE: JWT is stateless; logout is client-side token discard. For full revocation,
+    # add a token blacklist (jti) store (Redis/DB) and check it in get_current_user.
     return LogoutResponse(message="Logged out successfully")
 
 
@@ -519,14 +534,9 @@ async def compute_chart_data():
     finally:
         await db.close()
 
-@app.on_event("startup")
-async def startup_chart():
-    await compute_chart_data()
-
 @app.get("/api/charts/login-summary")
-async def get_login_summary():
-    if not CHART_DATA.get("monthly"):
-        await compute_chart_data()
+async def get_login_summary(current_user: User = Depends(get_current_admin)):
+    await compute_chart_data()
     return CHART_DATA
 
 @admin_router.post("/unsuspend-user", response_model=SuspendUserResponse)

@@ -1,17 +1,20 @@
+import asyncio
 import os
 import time as _time
-from passlib.context import CryptContext
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
+
 import jwt
+from passlib.context import CryptContext
+
 from apiSEC.config import settings
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto", bcrypt__rounds=settings.bcrypt_rounds)
 
 
 async def verify_password_async(plain_password: str, hashed_password: str) -> bool:
-    import asyncio
     return await asyncio.to_thread(verify_password, plain_password, hashed_password)
+
 
 def _truncate_password(password: str) -> str:
     data = password.encode("utf-8")
@@ -19,26 +22,27 @@ def _truncate_password(password: str) -> str:
         return data[:72].decode("utf-8", errors="ignore")
     return password
 
+
 def hash_password(password: str) -> str:
     return pwd_context.hash(_truncate_password(password))
+
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(_truncate_password(plain_password), hashed_password)
 
+
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
     to_encode = data.copy()
-    if expires_delta:
-        expire = datetime.utcnow() + expires_delta
-    else:
-        expire = datetime.utcnow() + timedelta(minutes=settings.access_token_expire_minutes)
+    expire = datetime.now(timezone.utc) + (
+        expires_delta if expires_delta else timedelta(minutes=settings.access_token_expire_minutes)
+    )
     to_encode.update({"exp": expire})
-    encoded_jwt = jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)
-    return encoded_jwt
+    return jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)
+
 
 def decode_access_token(token: str) -> Optional[dict]:
     try:
-        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
-        return payload
+        return jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
     except jwt.PyJWTError:
         return None
 
