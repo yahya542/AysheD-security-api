@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from pydantic_settings import BaseSettings
-from pydantic import Field
+from pydantic import Field, model_validator
 from typing import Optional
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -43,7 +43,13 @@ class Settings(BaseSettings):
     MAX_DELAY_SECONDS: int = Field(default=60, alias="MAX_DELAY_SECONDS")
     THRESHOLD_WINDOW_MINUTES: int = Field(default=15, alias="THRESHOLD_WINDOW_MINUTES")
 
-    class Config:
+    @model_validator(mode="after")
+    def _require_secret_key(self):
+        if not self.secret_key or self.secret_key == "your-super-secret-key-change-in-production-min-32-chars":
+            raise ValueError("SECRET_KEY must be set via environment (.env) and not use the default")
+        if len(self.secret_key) < 32:
+            raise ValueError("SECRET_KEY must be at least 32 characters")
+        return self
         env_file = ".env"
         env_file_encoding = "utf-8"
         extra = "ignore"
