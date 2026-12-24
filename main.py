@@ -109,9 +109,10 @@ async def register(payload: RegisterRequest, db: AsyncSession = Depends(get_db))
 
 
 def calculate_delay(failure_count: int) -> int:
-    if failure_count <= 0:
+    if failure_count < settings.THRESHOLD_FAILURES:
         return 0
-    delay = settings.BASE_DELAY_SECONDS * (2 ** (failure_count - 1))
+    effective = failure_count - settings.THRESHOLD_FAILURES + 1
+    delay = settings.BASE_DELAY_SECONDS * (2 ** (effective - 1))
     return min(delay, settings.MAX_DELAY_SECONDS)
 
 
@@ -224,7 +225,7 @@ async def get_me(current_user: User = Depends(get_current_user)):
 @auth_router.get("/users", response_model=list[UserResponse])
 async def get_users(
     db: AsyncSession = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_admin)
 ):
     result = await db.execute(select(User))
     users = result.scalars().all()
@@ -300,7 +301,14 @@ async def get_threat_logs(current_user: User = Depends(get_current_admin)):
     
     return ThreatLogsResponse(threats=threats, total=len(threats))
 
-@admin_router.get("/ufw-logs", response_model=UFWLogsResponse)
+_threat_events: list = []
+
+@admin_router.post("/threat-logs", response_model=ThreatLogsResponse, tags=["Admin"])
+async def post_threat_log(entry: ThreatLogEntry, current_user: User = Depends(get_current_admin)):
+    _threat_events.append(entry)
+    if len(_threat_events) > 1000:
+        del _threat_events[: len(_threat_events) - 1000]
+    return ThreatLogsResponse(threats=_threat_events[-50:], total=len(_threat_events))
 async def get_ufw_logs(current_user: User = Depends(get_current_admin)):
     log_path = settings.ufw_log_path
     logs = []
