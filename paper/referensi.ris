@@ -1,0 +1,39 @@
+TY  - JOUR AU  - Rexha, Blerim AU  - Halili, Blend TI  - Enhancing JWT Authentication and Authorization in Web Applications Based on User Behavior History JO  - Computers PY  - 2023 VL  - 12 IS  - 4 SP  - 78 DO  - 10.3390/computers12040078 ER  -
+
+TY  - JOUR AU  - Preuveneers, Davy AU  - Joosen, Wouter TI  - Authentication and Authorization in Microservices Architecture: A Systematic Literature Review JO  - Applied Sciences PY  - 2022 VL  - 12 IS  - 6 SP  - 3023 DO  - 10.3390/app12063023 ER  -
+
+TY  - JOUR AU  - Bhatia, Kavita AU  - Pandey, Santosh K. AU  - Singh, Vivek K. AU  - Gupta, Deena Nath TI  - Hash and Physical Unclonable Function (PUF)-Based Mutual Authentication Mechanism JO  - Sensors PY  - 2023 VL  - 23 IS  - 14 SP  - 6307 DO  - 10.3390/s23146307 ER  -
+
+TY  - JOUR AU  - Shabi, M. A. AU  - Marie, R. R. TI  - Analyzing Privacy Implications and Security Vulnerabilities in Single Sign-On Systems: A Case Study on OpenID Connect JO  - International Journal of Advanced Computer Science and Applications (IJACSA) PY  - 2024 VL  - 15 IS  - 4 SP  - 1 EP  - 10 DO  - 10.14569/IJACSA.2024.0150465 ER  -
+
+TY  - CONF AU  - Kabetta, I. K. S. AU  - Buana, I. K. S. AU  - Hadiprakoso, R. B. TI  - Performance and Security Comparison of JSON Web Tokens (JWT) and Platform Agnostic Security Tokens (PASETO) on RESTful APIs T2  - 2023 IEEE International Conference on Cryptography, Informatics, and Cybersecurity (ICoCICs) PY  - 2023 SP  - 15 EP  - 22 DO  - 10.1109/ICoCICs58778.2023.10277377 ER  -
+
+TY  - JOUR AU  - Nugroho, A. AU  - Pratama, R. TI  - Security Analysis of Two-Factor Authentication Applications: Vulnerabilities in Data Storage and Management JO  - Mobile and Forensics PY  - 2025 VL  - 7 IS  - 2 SP  - 81 EP  - 95 DO  - 10.12928/mf.v1i1.13112 ER  -
+
+TY  - JOUR AU  - El-Taj, Homam AU  - Hamedah, Danah AU  - Saeed, Rawan TI  - Artificial Intelligence and Advanced Cybersecurity to Mitigate Credential-Stuffing Attacks in the Banking Industry JO  - International Journal of Computational and Experimental Science and Engineering PY  - 2025 VL  - 11 IS  - 1 SP  - 935 EP  - 948 DO  - 10.22399/ijcesen.935 ER  -
+
+TY  - JOUR AU  - Giffary, R. S. AU  - Ramadhani, E. TI  - Implementasi Bcrypt dengan SHA-256 pada Password Pengguna Aplikasi Golek Kost JO  - Jurnal Sistem Komputer dan Informatika (JSON) PY  - 2022 VL  - 3 IS  - 4 SP  - 543 EP  - 546 DO  - 10.30865/json.v3i4.4285 ER  -
+
+TY  - JOUR AU  - Al-Ghamdi, A. AU  - Al-Zahrani, S. TI  - Brute-Force Attack Mitigation on Remote Access Services via Software-Defined Perimeter JO  - Scientific Reports PY  - 2025 VL  - 15 IS  - 1 SP  - 1 EP  - 16 DO  - 10.1038/s41598-025-02446-z ER  -
+
+TY  - JOUR AU  - Listiawan, A. AU  - Hidayat, T. TI  - Implementasi Bcrypt dan SHA-256 untuk Keamanan Autentikasi dan Perlindungan Kredensial JO  - TIN: Terapan Informatika Nusantara PY  - 2026 VL  - 7 IS  - 5 SP  - 2013 EP  - 2024 DO  - 10.47065/tin.v7i5.11038 ER  -
+
+TY  - JOUR AU  - Zairina, Z. AU  - Hadiprakoso, R. B. TI  - Evaluation of Adaptive Password Hashing Algorithms Against Dictionary and Brute-Force Attacks JO  - Jurnal Teknologi Informasi, Komputer, dan Aplikasinya (JTIKA) PY  - 2025 VL  - 7 IS  - 1 SP  - 98 EP  - 108 DO  - 10.29303/jtika.v7i1.456 ER  -
+
+TY  - JOUR AU  - Dalimunthe, S. AU  - Reza, J. AU  - Saputra, A. TI  - Implementation of Layered Security and Rate Limiting to Mitigate Brute-Force Attacks on Web APIs JO  - Journal of Applied Engineering and Technological Science (JAETS) PY  - 2022 VL  - 3 IS  - 2 SP  - 149 EP  - 155 DO  - 10.37385/jaets.v3i2.662 ER  -
+
+TY  - CONF AU  - Varalakshmi, P. AU  - Ganesh, B. AU  - Sundaram, V. S. TI  - Improvising JSON Web Token Authentication in SDN T2  - 2022 International Conference on Communication, Computing and Internet of Things (IC3IoT) PY  - 2022 SP  - 1 EP  - 8 DO  - 10.1109/IC3IOT53935.2022.9767873 ER  -
+
+TY  - JOUR AU  - Zhang, L. AU  - Chen, X. AU  - Wang, Y. TI  - Ephemeral Node Identifiers for Enhanced Flow Privacy Under Carrier-Grade NAT JO  - Future Internet PY  - 2025 VL  - 17 IS  - 5 SP  - 196 DO  - 10.3390/fi17050196 ER  -
+
+TY  - JOUR AU  - Trautwein, D. AU  - Corti, A. AU  - Psaras, Y. TI  - Decoupling Network Layer Location and Transport Layer Identity for Enhanced Privacy in CGNAT Environments JO  - Future Internet PY  - 2026 VL  - 18 IS  - 10 SP  - 502 DO  - 10.3390/fi18100502 ER  -
+
+TY  - CONF AU  - Richter, P. AU  - Beverly, R. TI  - Impact of Carrier-Grade NAT Deployments on Security and Rate Limiting Mechanisms T2  - 2022 IEEE International Conference on Consumer Electronics (ICCE) PY  - 2022 SP  - 1 EP  - 6 DO  - 10.1109/ICCE55644.2022.9852092 ER  -
+
+TY  - JOUR AU  - Zhang, L. AU  - Liu, H. AU  - Wu, Z. TI  - Distributed Authentication Security Under Shared Public IP Addresses in Mobile Networks JO  - Wireless Networks PY  - 2025 VL  - 31 IS  - 3 SP  - 2939 EP  - 2953 DO  - 10.1007/s11276-025-03926-2 ER  -
+
+TY  - JOUR AU  - Prasetyo, A. AU  - Wijaya, R. TI  - Peningkatan Keamanan SSH Server Berbasis Linux melalui Implementasi Fail2Ban dan Uji Serangan Brute Force JO  - Jurnal Penelitian Nusantara Multidisiplin Bidang (JPNMB) PY  - 2024 VL  - 1 IS  - 12 SP  - 431 EP  - 440 DO  - 10.59837/jpnmb.v1i12.431 ER  -
+
+TY  - JOUR AU  - Samuel, F. TI  - The Impact of ISO Security Standards on Enhancing Cybersecurity Posture in Organizations JO  - World Journal of Advanced Research and Reviews PY  - 2024 VL  - 24 IS  - 1 SP  - 2582 EP  - 2595 DO  - 10.30574/wjarr.2024.24.1.3169 ER  -
+
+TY  - RPRT AU  - Grassi, P. A. AU  - Fenton, J. L. AU  - Newton, E. M. AU  - Perlner, R. A. AU  - Regenscheid, A. R. AU  - Richer, J. TI  - Digital Identity Guidelines: Authentication and Authenticator Management PB  - National Institute of Standards and Technology (NIST) PY  - 2024 DO  - 10.6028/NIST.SP.800-63B-4 ER  -
